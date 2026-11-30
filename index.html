@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para mi princesita ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: linear-gradient(
+                145deg,
+                #12080e,
+                #471226 50%,
+                #180a10
+            );
+
+            color: white;
+        }
+
+
+        /* ==========================================
+           PORTADA
+        ========================================== */
+
+        .portada {
+
+            width: 100%;
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    rgba(0,0,0,0.10),
+                    rgba(0,0,0,0.35),
+                    rgba(0,0,0,0.90)
+                ),
+                url("foto1.jpg");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 25px;
+        }
+
+
+        .caja-portada {
+
+            width: 100%;
+            max-width: 750px;
+
+            background: rgba(55, 8, 27, 0.68);
+
+            border: 1px solid rgba(255,255,255,0.30);
+
+            border-radius: 30px;
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            backdrop-filter: blur(10px);
+
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.45);
+        }
+
+
+        .pequeno {
+
+            font-family: Arial, sans-serif;
+
+            color: #f3cb78;
+
+            font-size: 12px;
+
+            letter-spacing: 5px;
+
+            font-weight: bold;
+        }
+
+
+        h1 {
+
+            font-size: 60px;
+
+            font-weight: normal;
+
+            margin: 25px 0 20px;
+        }
+
+
+        .texto-portada {
+
+            max-width: 600px;
+
+            margin: auto;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            color: #faeaf0;
+        }
+
+
+        .boton-principal {
+
+            margin-top: 30px;
+
+            padding: 16px 30px;
+
+            border-radius: 100px;
+
+            border: 2px solid white;
+
+            background: linear-gradient(
+                135deg,
+                #f6d485,
+                #e7a84e
+            );
+
+            color: #421323;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .boton-principal:hover {
+
+            transform: scale(1.07);
+
+            box-shadow:
+                0 10px 30px rgba(246,212,133,0.35);
+        }
+
+
+
+        /* ==========================================
+           CALENDARIO
+        ========================================== */
+
+        #calendario {
+
+            display: none;
+
+        }
+
+
+        #calendario.abierto {
+
+            display: block;
+
+            animation:
+                aparecer 0.8s ease;
+        }
+
+
+        @keyframes aparecer {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(25px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+
+            }
+
+        }
+
+
+        .calendario {
+
+            width: 100%;
+
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 70px 20px;
+        }
+
+
+        .encabezado {
+
+            text-align: center;
+
+            margin-bottom: 45px;
+        }
+
+
+        .encabezado h2 {
+
+            font-size: 50px;
+
+            font-weight: normal;
+
+            margin: 15px 0;
+        }
+
+
+        .encabezado p {
+
+            font-family: Arial, sans-serif;
+
+            color: #dec8cf;
+        }
+
+
+
+        /* ==========================================
+           DÍAS
+        ========================================== */
+
+        .dias {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(140px, 1fr));
+
+            gap: 15px;
+        }
+
+
+        .dia {
+
+            min-height: 155px;
+
+            position: relative;
+
+            padding: 18px;
+
+            border-radius: 22px;
+
+            border:
+                1px solid rgba(255,255,255,0.15);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.10),
+                    rgba(255,255,255,0.03)
+                );
+
+            color: white;
+
+            text-align: left;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .dia:hover {
+
+            transform: translateY(-6px);
+
+            border-color: #f4cf7d;
+
+            box-shadow:
+                0 15px 35px rgba(0,0,0,0.35);
+        }
+
+
+        .numero {
+
+            display: block;
+
+            font-size: 40px;
+
+            color: #f4cf7d;
+        }
+
+
+        .descripcion-dia {
+
+            position: absolute;
+
+            left: 18px;
+
+            bottom: 18px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 12px;
+
+            color: #ecdce1;
+        }
+
+
+        .dia24 {
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #8d2848,
+                    #38121f
+                );
+
+            border-color: #f4cf7d;
+        }
+
+
+
+        /* ==========================================
+           FOTOS
+        ========================================== */
+
+        .titulo-fotos {
+
+            margin-top: 90px;
+
+            text-align: center;
+        }
+
+
+        .titulo-fotos h2 {
+
+            font-size: 42px;
+
+            font-weight: normal;
+
+            margin-bottom: 5px;
+        }
+
+
+        .titulo-fotos p {
+
+            font-family: Arial, sans-serif;
+
+            color: #dbc5cc;
+        }
+
+
+        .galeria {
+
+            margin-top: 40px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 22px;
+        }
+
+
+        .foto {
+
+            background: white;
+
+            padding:
+                10px
+                10px
+                35px;
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.40);
+        }
+
+
+        .foto:nth-child(1) {
+
+            transform: rotate(-2deg);
+
+        }
+
+
+        .foto:nth-child(2) {
+
+            transform: rotate(2deg);
+
+        }
+
+
+        .foto:nth-child(3) {
+
+            transform: rotate(-1deg);
+
+        }
+
+
+        .foto img {
+
+            width: 100%;
+
+            height: 320px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+
+        /* ==========================================
+           VENTANA DEL REGALO
+        ========================================== */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            background:
+                rgba(0,0,0,0.90);
+
+            padding: 20px;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+
+        .modal.visible {
+
+            display: flex;
+
+        }
+
+
+        .tarjeta {
+
+            width: 100%;
+
+            max-width: 650px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: #fff8ef;
+
+            color: #381421;
+
+            padding: 20px;
+
+            border-radius: 28px;
+
+            text-align: center;
+
+            animation:
+                abrirTarjeta 0.4s ease;
+        }
+
+
+        @keyframes abrirTarjeta {
+
+            from {
+
+                transform: scale(0.80);
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                transform: scale(1);
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        .tarjeta img {
+
+            width: 100%;
+
+            max-height: 470px;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+        }
+
+
+        .tarjeta h2 {
+
+            font-size: 32px;
+
+            font-weight: normal;
+        }
+
+
+        .tarjeta p {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 16px;
+
+            line-height: 1.8;
+        }
+
+
+        .cerrar {
+
+            float: right;
+
+            width: 40px;
+
+            height: 40px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #541429;
+
+            color: white;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            margin-bottom: 10px;
+        }
+
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        #piePagina {
+
+            display: none;
+
+            text-align: center;
+
+            padding: 35px;
+
+            color: #d4b8c0;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        #piePagina.visible {
+
+            display: block;
+
+        }
+
+
+
+        /* ==========================================
+           CELULAR
+        ========================================== */
+
+        @media(max-width: 600px) {
+
+            h1 {
+
+                font-size: 42px;
+
+            }
+
+
+            .caja-portada {
+
+                padding: 30px 18px;
+
+            }
+
+
+            .encabezado h2 {
+
+                font-size: 38px;
+
+            }
+
+
+            .dias {
+
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+                gap: 9px;
+            }
+
+
+            .dia {
+
+                min-height: 115px;
+
+                padding: 12px;
+            }
+
+
+            .numero {
+
+                font-size: 29px;
+
+            }
+
+
+            .descripcion-dia {
+
+                left: 12px;
+
+                bottom: 12px;
+
+                font-size: 10px;
+            }
+
+
+            .galeria {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .foto img {
+
+                height: auto;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     PORTADA
+========================================== -->
+
+<section
+    id="portada"
+    class="portada"
+>
+
+    <div class="caja-portada">
+
+
+        <div class="pequeno">
+
+            UN REGALO HECHO SOLO PARA TI
+
+        </div>
+
+
+        <h1>
+
+            Para mi princesita ❤️
+
+        </h1>
+
+
+        <p class="texto-portada">
+
+            Este no es un calendario cualquiera.
+
+            <br><br>
+
+            Son pequeños pedacitos de nuestra historia,
+            recuerdos y palabras que quiero que vuelvas
+            a vivir conmigo.
+
+        </p>
+
+
+        <button
+            type="button"
+            class="boton-principal"
+            id="botonAbrir"
+        >
+
+            Abrir mi regalo 🎁
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ==========================================
+     CALENDARIO
+========================================== -->
+
+<section
+    id="calendario"
+    class="calendario"
+>
+
+
+    <div class="encabezado">
+
+
+        <div class="pequeno">
+
+            24 PEQUEÑOS REGALOS
+
+        </div>
+
+
+        <h2>
+
+            Nuestro adviento ❤️
+
+        </h2>
+
+
+        <p>
+
+            Una pequeña sorpresa esperando por ti cada día.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div
+        id="dias"
+        class="dias"
+    ></div>
+
+
+
+    <!-- ======================================
+         RECUERDOS
+    ======================================= -->
+
+    <div class="titulo-fotos">
+
+
+        <div class="pequeno">
+
+            ALGUNOS PEDACITOS DE NOSOTROS
+
+        </div>
+
+
+        <h2>
+
+            Nuestros recuerdos 📸
+
+        </h2>
+
+
+        <p>
+
+            Porque hay momentos que merecen quedarse
+            aquí para siempre.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="galeria">
+
+
+        <div class="foto">
+
+            <img
+                src="foto2.jpg"
+                alt="Nuestro recuerdo"
+            >
+
+        </div>
+
+
+
+        <div class="foto">
+
+            <img
+                src="foto3.jpg"
+                alt="Nuestro recuerdo"
+            >
+
+        </div>
+
+
+
+        <div class="foto">
+
+            <img
+                src="foto4.webp"
+                alt="Nuestro recuerdo"
+            >
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==========================================
+     VENTANA DEL REGALO
+========================================== -->
+
+<div
+    id="modal"
+    class="modal"
+>
+
+
+    <div class="tarjeta">
+
+
+        <button
+            type="button"
+            class="cerrar"
+            id="botonCerrar"
+        >
+
+            ×
+
+        </button>
+
+
+        <div id="contenido"></div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<footer id="piePagina">
+
+    Hecho con todo mi amor para mi princesita ❤️
+
+</footer>
+
+
+
+<script>
+
+    /*
+    ==================================================
+    1. REGALOS
+    ==================================================
+    */
+
+    const regalos = {
+
+
+        1: {
+
+            titulo:
+                "El comienzo de este regalo ❤️",
+
+            foto:
+                "foto1.jpg",
+
+            texto:
+                "Quise hacerte algo diferente. Algo que pudieras abrir poquito a poquito y que guardara pedacitos de nosotros."
+
+        },
+
+
+        2: {
+
+            titulo:
+                "Para mi princesita 🌸",
+
+            foto:
+                "foto2.jpg",
+
+            texto:
+                "Una de esas fotos que quería guardar en este pequeño rincón hecho especialmente para ti."
+
+        },
+
+
+        3: {
+
+            titulo:
+                "Flores para ti 🌹",
+
+            foto:
+                "foto3.jpg",
+
+            texto:
+                "Porque hay detalles y recuerdos que merecen quedarse guardados para siempre."
+
+        },
+
+
+        4: {
+
+            titulo:
+                "Un recuerdo entre girasoles 🌻",
+
+            foto:
+                "foto4.webp",
+
+            texto:
+                "Uno de esos momentos que ahora también forma parte de este pequeño regalo."
+
+        },
+
+
+        24: {
+
+            titulo:
+                "Mi regalo favorito ❤️",
+
+            foto:
+                "foto1.jpg",
+
+            texto:
+                "Mi mejor regalo no está debajo de un árbol. Está en cada recuerdo que hemos construido juntos. Gracias por formar parte de mi vida."
+
+        }
+
+    };
+
+
+
+    /*
+    ==================================================
+    2. ENCONTRAMOS LOS ELEMENTOS DE LA PÁGINA
+    ==================================================
+    */
+
+    const portada =
+        document.getElementById("portada");
+
+
+    const calendario =
+        document.getElementById("calendario");
+
+
+    const botonAbrir =
+        document.getElementById("botonAbrir");
+
+
+    const piePagina =
+        document.getElementById("piePagina");
+
+
+    const contenedorDias =
+        document.getElementById("dias");
+
+
+    const modal =
+        document.getElementById("modal");
+
+
+    const contenido =
+        document.getElementById("contenido");
+
+
+    const botonCerrar =
+        document.getElementById("botonCerrar");
+
+
+
+    /*
+    ==================================================
+    3. BOTÓN PRINCIPAL
+    ==================================================
+    */
+
+
+   botonAbrir.addEventListener("click", function () {
+
+    const ahora = new Date();
+
+    const mes = ahora.getMonth(); 
+    const dia = ahora.getDate();
+
+    // getMonth() empieza desde 0:
+    // noviembre = 10
+    // diciembre = 11
+
+    if (mes < 11) {
+
+        contenido.innerHTML = `
+            <h2>🎁 Todavía no...</h2>
+
+            <p>
+                Mi princesita ❤️
+            </p>
+
+            <p>
+                Este regalo tiene que esperar un poquito más.
+            </p>
+
+            <p>
+                Vuelve el <strong>1 de diciembre</strong>
+                para abrirlo y emocionarte mientras, ¿sabias que te amo mucho?.
+            </p>
+
+            <p style="font-size: 35px;">
+                ❤️
+            </p>
+        `;
+
+        modal.classList.add("visible");
+
+        return;
+    }
+
+    // Desde diciembre mostramos el calendario
+
+    portada.style.display = "none";
+
+    calendario.classList.add("abierto");
+
+    piePagina.classList.add("visible");
+
+    window.scrollTo(0, 0);
+});
+
+
+
+    /*
+    ==================================================
+    4. CREAR LOS 24 DÍAS
+    ==================================================
+    */
+
+
+    for (
+        let numero = 1;
+        numero <= 24;
+        numero++
+    ) {
+
+
+        const boton =
+            document.createElement(
+                "button"
+            );
+
+
+        boton.type =
+            "button";
+
+
+        boton.className =
+            "dia";
+
+
+        if (
+            numero === 24
+        ) {
+
+            boton.classList.add(
+                "dia24"
+            );
+
+        }
+
+
+
+        boton.innerHTML = `
+
+            <span class="numero">
+
+                ${numero}
+
+            </span>
+
+
+            <span class="descripcion-dia">
+
+                🎁 Una sorpresa para ti
+
+            </span>
+
+        `;
+
+
+
+        boton.addEventListener("click", function () {
+
+    const ahora = new Date();
+
+    const mesActual = ahora.getMonth();
+    const diaActual = ahora.getDate();
+
+    // Solo permitimos abrir el regalo
+    // cuando llegue su día de diciembre
+
+    if (mesActual === 11 && numero <= diaActual) {
+
+        abrirRegalo(numero);
+
+    } else if (mesActual > 11) {
+
+        // Si ya pasó diciembre,
+        // dejamos abrir todos
+        abrirRegalo(numero);
+
+    } else {
+
+        contenido.innerHTML = `
+            <h2>🔒 Ey, tramposa 😂❤️</h2>
+
+            <p>
+                Todavía no puedes abrir este regalo.
+            </p>
+
+            <p>
+                Tienes que esperar hasta el
+                <strong>${numero} de diciembre</strong>.
+            </p>
+
+            <p style="font-size: 35px;">
+                🎁
+            </p>
+        `;
+
+        modal.classList.add("visible");
+    }
+});
+
+    }
+
+
+
+    /*
+    ==================================================
+    5. ABRIR REGALO
+    ==================================================
+    */
+
+
+    function abrirRegalo(
+        numero
+    ) {
+
+
+        let regalo =
+            regalos[numero];
+
+
+        /*
+        Si todavía no personalizamos
+        ese día.
+        */
+
+        if (
+            !regalo
+        ) {
+
+
+            regalo = {
+
+                titulo:
+                    "Día " +
+                    numero +
+                    " ❤️",
+
+                texto:
+                    "Este espacio está esperando otro pedacito de nuestra historia. Muy pronto aquí habrá una nueva sorpresa para ti."
+
+            };
+
+
+        }
+
+
+
+        let html =
+            "";
+
+
+
+        if (
+            regalo.foto
+        ) {
+
+
+            html += `
+
+                <img
+                    src="${regalo.foto}"
+                    alt="Nuestro recuerdo"
+                >
+
+            `;
+
+
+        }
+
+
+
+        html += `
+
+            <h2>
+
+                ${regalo.titulo}
+
+            </h2>
+
+
+            <p>
+
+                ${regalo.texto}
+
+            </p>
+
+        `;
+
+
+
+        contenido.innerHTML =
+            html;
+
+
+
+        modal.classList.add(
+            "visible"
+        );
+
+
+    }
+
+
+
+    /*
+    ==================================================
+    6. CERRAR REGALO
+    ==================================================
+    */
+
+
+    botonCerrar.addEventListener(
+        "click",
+        function () {
+
+
+            modal.classList.remove(
+                "visible"
+            );
+
+
+        }
+    );
+
+
+
+    /*
+    Cerrar haciendo clic
+    en la parte oscura.
+    */
+
+
+    modal.addEventListener(
+        "click",
+        function (
+            evento
+        ) {
+
+
+            if (
+                evento.target === modal
+            ) {
+
+
+                modal.classList.remove(
+                    "visible"
+                );
+
+
+            }
+
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
