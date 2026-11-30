@@ -55,6 +55,71 @@
 
 /* CHAT SIEMPRE DISPONIBLE */
 .gatita-ayudante,.gatita{display:flex!important;z-index:9700!important}.chat-ayuda-vocabulario{padding:9px 11px;background:#fff7fa;border-top:1px solid #f1d7e1;color:#7a3853;font:10px/1.45 Arial,sans-serif}.chat-sugerencias{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.chat-sugerencias button{padding:6px 9px;border:1px solid #e8bfd0;border-radius:999px;background:white;color:#772544;font:700 9px Arial,sans-serif}
+/* BLOQUE ESPECIAL DEL MENSAJE DE HOY */
+.mensaje-hoy{
+  width:100%;
+  max-width:720px;
+  margin:26px auto 8px;
+  padding:25px 24px;
+  border:1px solid rgba(245,212,127,.55);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(255,248,241,.14),rgba(245,212,127,.08));
+  box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 0 25px rgba(255,255,255,.025);
+  color:#fff5f8;
+  font:16px/1.9 Arial,sans-serif;
+  text-align:left;
+}
+.mensaje-hoy .titulo-mensaje-hoy{
+  display:block;
+  margin-bottom:16px;
+  color:#f5d47f;
+  font:400 27px/1.3 Georgia,"Times New Roman",serif;
+  text-align:center;
+}
+.mensaje-hoy .hora-salida{
+  display:block;
+  margin:19px 0;
+  padding:14px 16px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:17px;
+  background:rgba(255,255,255,.085);
+  color:#ffe7a7;
+  font-weight:700;
+  text-align:center;
+}
+.notificacion-salida{
+  position:fixed;
+  left:50%;
+  top:22px;
+  z-index:12000;
+  width:min(520px,calc(100vw - 28px));
+  padding:18px 55px 18px 20px;
+  border:1px solid rgba(245,212,127,.65);
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,250,244,.98),rgba(255,231,239,.98));
+  color:#651d3a;
+  box-shadow:0 22px 65px rgba(0,0,0,.45);
+  font:14px/1.6 Arial,sans-serif;
+  transform:translate(-50%,-150%);
+  opacity:0;
+  transition:.45s ease;
+}
+.notificacion-salida.visible{transform:translate(-50%,0);opacity:1}
+.notificacion-salida strong{display:block;margin-bottom:5px;color:#7a2145;font-size:16px}
+.cerrar-notificacion-salida{
+  position:absolute;
+  right:11px;
+  top:11px;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#741f43;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+
 </style>
 </head>
 <body><div id="estadoVozGata" style="display:none;position:fixed;right:82px;top:20px;z-index:9999;padding:10px 14px;border-radius:999px;background:rgba(255,248,241,.96);color:#681d3c;font:bold 12px Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)">🐱 Preparando mi voz...</div><button id="lanzar100Publico" type="button" title="Lanzar 100 noticas" style="position:fixed;top:80px;right:20px;z-index:9998;width:52px;height:52px;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:linear-gradient(145deg,#9c355d,#57162f);color:white;font-size:21px">💌</button>
@@ -82,26 +147,57 @@
 
 <section id="portada" class="portada"><div class="caja"><div class="etiqueta">Un regalo hecho solo para ti</div><h1>Para mi princesita ❤️</h1><p>Este no es un calendario cualquiera.<br><br>Son pequeños pedacitos de nuestra historia, recuerdos y palabras que quiero que vuelvas a vivir conmigo.</p><button id="botonAbrir" class="principal" type="button">Abrir mi regalo 🎁</button></div></section>
 <section id="espera" class="pantalla"><div class="contenido-pantalla"><div class="gata">🐱</div><div class="etiqueta" style="margin-top:28px">Algo especial está por comenzar</div><h2>Todavía no,<br>mi princesita 🎀</h2><p class="texto-pantalla">La guardiana del calendario todavía está preparando las llaves.<br><br>Vuelve el <strong>30 de noviembre</strong> para recibir la primera pista.</p><div class="contador"><div><strong id="dEspera">00</strong><span>Días</span></div><div><strong id="hEspera">00</strong><span>Horas</span></div><div><strong id="mEspera">00</strong><span>Minutos</span></div><div><strong id="sEspera">00</strong><span>Segundos</span></div></div><div id="mensajeEspera" class="mensaje">🎀 Pssst...<br><br>Puedo darte un dulcecito mientras esperas.</div><div class="botones"><button id="dulceEspera" class="accion" type="button">🍬 Dame un dulcecito</button><button id="misionEspera" class="accion" type="button">🐾 Dame una misión</button></div></div></section>
-<section id="preambulo" class="pantalla"><div class="contenido-pantalla"><div class="gata">🐱</div><div class="etiqueta" style="margin-top:28px">30 de noviembre de 2026</div><h2>Mañana comienza<br>algo especial 🎀</h2><p class="texto-pantalla">Mi princesita:<br><br>Hoy todavía no puedes abrir ninguna de las 24 puerticas, pero esta noche ya quería entregarte la llave de entrada a algo que llevo preparando pensando en ti.<br><br>Este fin de semana fuimos a ver las luces de Boyacá ✨. Entre carreteras, luces, frío, fotos y momentos juntos, guardé otro recuerdo que ahora también hace parte de nuestra historia.<br><br>Hoy no pude verte y se sintió raro después de compartir tanto estos días. Pero mañana sí. Mañana voy a recogerte a la casa para irnos a trabajar juntos, y me encanta que nuestra historia también esté hecha de cosas así: planes especiales y días normales, paseos y madrugadas, luces de diciembre y trayectos al trabajo.<br><br>Por eso este calendario no habla solamente de grandes momentos. Habla de nosotros. De cómo nos cuidamos, de lo que nos decimos, de nuestras bobadas, de lo que ya vivimos y de todo lo que todavía queremos vivir.<br><br>Durante diciembre aparecerán fotos, videos, preguntas, cartas, misiones, recuerdos, música y pequeñas cosas que fui escondiendo para ti.<br><br>Hay dos puertas que estoy cuidando especialmente: una guarda cinco meses de nosotros 🌻 y otra celebra algo muchísimo más importante: que tú existes 👑🎂.<br><br>Pero todavía no voy a contarte más.<br><br>Mañana se abre la primera.<p class="texto-pantalla">
-Mi princesita:<br><br>
+<section id="preambulo" class="pantalla">
+  <div class="contenido-pantalla">
+    <div class="gata">🐱</div>
+    <div class="etiqueta" style="margin-top:28px">30 de noviembre de 2026</div>
+    <h2>Mañana comienza<br>algo especial 🎀</h2>
 
-Ya casi terminamos el día. Son las últimas horas de trabajo y sé que los dos estamos cansados después de todo este fin de semana y de hoy.<br><br>
+    <div class="mensaje-hoy">
+      <span class="titulo-mensaje-hoy">Un mensajito antes de irnos para la casita ❤️</span>
 
-A las <strong>5:30</strong> por fin salimos y nos vamos para la casita. ❤️<br><br>
+      Mi princesita:<br><br>
 
-Hoy no quiero pedirte ningún plan especial. Quiero que lleguemos, podamos descansar y cerremos tranquilitos un fin de semana que nos dejó otro recuerdo muy bonito: nuestras luces de Boyacá ✨.<br><br>
+      Ya casi terminamos el día. Son las últimas horas de trabajo y sé que los dos estamos cansados después de todo este fin de semana y de hoy.<br><br>
 
-Y antes de irnos quería dejarte esto aquí, porque aunque mañana comienza oficialmente el calendario, ya no quería esperar más para darte la primera pista de algo que llevo preparando pensando muchísimo en ti.<br><br>
+      <span class="hora-salida">A las <strong>5:30 p. m.</strong> por fin salimos y nos vamos para la casita. 🏠❤️</span>
 
-Durante diciembre vas a encontrar fotos, videos, preguntas, cartas, recuerdos, música, bobadas nuestras, pequeñas misiones y algunas sorpresas que todavía están bajo vigilancia gatuna. 🐱🎀<br><br>
+      Hoy no quiero pedirte ningún plan especial. Quiero que lleguemos, podamos descansar y cerremos tranquilitos un fin de semana que nos dejó otro recuerdo muy bonito: nuestras luces de Boyacá ✨.<br><br>
 
-Hay dos puertas que estoy cuidando especialmente: una guarda cinco meses de nosotros 🌻 y otra celebra algo muchísimo más importante: que tú existes. 👑🎂<br><br>
+      Y antes de irnos quería dejarte esto aquí, porque aunque mañana comienza oficialmente el calendario, ya no quería esperar más para darte la primera pista de algo que llevo preparando pensando muchísimo en ti.<br><br>
 
-Pero por hoy no tienes que descubrir nada más.<br><br>
+      Durante diciembre vas a encontrar fotos, videos, preguntas, cartas, recuerdos, música, bobadas nuestras, pequeñas misiones y algunas sorpresas que todavía están bajo vigilancia gatuna. 🐱🎀<br><br>
 
-<strong>Solo termina este día conmigo, vamos para la casita a las 5:30, descansa y déjame consentirte un poquito. ❤️</strong><br><br>
+      Hay dos puertas que estoy cuidando especialmente: una guarda cinco meses de nosotros 🌻 y otra celebra algo muchísimo más importante: que tú existes. 👑🎂<br><br>
 
-Mañana se abre la primera puertica.
+      Pero por hoy no tienes que descubrir nada más.<br><br>
+
+      <strong>Solo termina este día conmigo, vamos para la casita a las 5:30, descansa y déjame consentirte un poquito. ❤️</strong><br><br>
+
+      Mañana se abre la primera puertica.
+    </div>
+
+    <div class="promesa">
+      Esta noche solo quiero dejarte una promesa:<br><br>
+      durante 24 días tendrás un pequeño recordatorio de que hay alguien que piensa en ti, que disfruta compartir la vida contigo y que quiso convertir diciembre en otro recuerdo nuestro. ❤️<br><br>
+      Y mañana, cuando pase por ti para irnos a trabajar, ya habrá comenzado oficialmente nuestra aventura.
+    </div>
+
+    <div class="contador tres">
+      <div><strong id="hPre">00</strong><span>Horas</span></div>
+      <div><strong id="mPre">00</strong><span>Minutos</span></div>
+      <div><strong id="sPre">00</strong><span>Segundos</span></div>
+    </div>
+
+    <div id="mensajePre" class="mensaje">
+      🎀 La primera llave todavía está guardada.<br><br>
+      Vuelve mañana, mi princesita.
+    </div>
+
+    <button id="dulcePre" class="accion" type="button">🍬 Dame algo mientras espero</button>
+  </div>
+</section>
+
 </p></div><button id="dulcePre" class="accion" type="button">🍬 Dame algo mientras espero</button></div></section>
 <main id="calendario" class="calendario"><header class="cabecera"><div class="etiqueta">24 pequeños regalos</div><h2>Nuestro adviento ❤️</h2><p>Cada puertica guarda algo diferente.<br>Y algunas fechas siempre fueron más especiales.</p><div id="avisoPrueba" class="aviso">🧪 Versión local: todos los regalos están disponibles.</div></header><section class="marco"><div class="mes"><h3>Diciembre</h3><span>NUESTRA HISTORIA · 2026</span></div><div class="semana"><div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div></div><div id="dias" class="dias"></div></section></main>
 <div id="gatita" class="gatita-ayudante"><div id="burbuja" class="burbuja">🎀 Pssst... Tengo secretos.</div><button id="botonGata" class="boton-gata" type="button">🐱</button></div>
@@ -374,6 +470,91 @@ chatLocal=function(pregunta){
 };
 /* No iniciar voz sola. Solo responde y habla después de que ella interactúe con el chat. */
 detenerConversacionGata();
+/* ALERTAS ESPECIALES DEL 30 DE NOVIEMBRE A LAS 5:20 Y 5:30 P. M. */
+const CLAVE_ALERTA_520='alerta_salida_520_2026';
+const CLAVE_ALERTA_530='alerta_salida_530_2026';
+let temporizadorAlertasSalida=null;
+
+function crearCajaNotificacionSalida(){
+  let caja=document.getElementById('notificacionSalida');
+  if(caja)return caja;
+  caja=document.createElement('div');
+  caja.id='notificacionSalida';
+  caja.className='notificacion-salida';
+  caja.innerHTML='<button class="cerrar-notificacion-salida" type="button" aria-label="Cerrar">×</button><div id="textoNotificacionSalida"></div>';
+  document.body.appendChild(caja);
+  caja.querySelector('.cerrar-notificacion-salida').onclick=()=>caja.classList.remove('visible');
+  return caja;
+}
+
+function mostrarAlertaSalida(titulo,mensaje,voz){
+  const caja=crearCajaNotificacionSalida();
+  const texto=document.getElementById('textoNotificacionSalida');
+  texto.innerHTML='<strong>'+titulo+'</strong>'+mensaje;
+  caja.classList.add('visible');
+  lanzarNotitaGlobal(titulo+' '+mensaje.replace(/<[^>]*>/g,''));
+  if(typeof habilitarVozGata==='function')habilitarVozGata();
+  if(typeof hablarGatitaSeguro==='function')hablarGatitaSeguro(voz||mensaje.replace(/<[^>]*>/g,''),true);
+  setTimeout(()=>caja.classList.remove('visible'),18000);
+}
+
+function pedirPermisoNotificaciones(){
+  if(!('Notification' in window))return;
+  if(Notification.permission==='default'){
+    Notification.requestPermission().catch(()=>{});
+  }
+}
+
+function enviarNotificacionNavegador(titulo,cuerpo){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  try{
+    const n=new Notification(titulo,{body:cuerpo,icon:'portada-nueva.jpg',tag:titulo,renotify:true});
+    n.onclick=()=>{window.focus();n.close()};
+  }catch(e){}
+}
+
+function revisarAlertasSalida(){
+  const ahora=new Date();
+  const esFechaCorrecta=ahora.getFullYear()===2026&&ahora.getMonth()===10&&ahora.getDate()===30;
+  if(!esFechaCorrecta)return;
+
+  const minutosActuales=ahora.getHours()*60+ahora.getMinutes();
+  const hora520=17*60+20;
+  const hora530=17*60+30;
+
+  if(minutosActuales>=hora520&&minutosActuales<hora530&&!sessionStorage.getItem(CLAVE_ALERTA_520)){
+    sessionStorage.setItem(CLAVE_ALERTA_520,'1');
+    const titulo='🎀 Faltan 10 minuticos';
+    const cuerpo='Ya casi terminamos, bonita. Guarda lo que estés haciendo porque a las 5:30 nos vamos para la casita. ❤️';
+    mostrarAlertaSalida(titulo,cuerpo,'Bonita, faltan diez minuticos para salir. Ya casi nos vamos para la casita.');
+    enviarNotificacionNavegador(titulo,cuerpo);
+  }
+
+  if(minutosActuales>=hora530&&!sessionStorage.getItem(CLAVE_ALERTA_530)){
+    sessionStorage.setItem(CLAVE_ALERTA_530,'1');
+    const titulo='🏠❤️ ¡Hora de irnos para la casita!';
+    const cuerpo='Ya son las 5:30. Los dos estamos cansaditos, así que guarda todo y vámonos a descansar junticos. 🐱🎀';
+    mostrarAlertaSalida(titulo,cuerpo,'Por fin, bonita. Ya son las cinco y treinta. Guarda todo, que ya nos vamos para la casita a descansar junticos.');
+    enviarNotificacionNavegador(titulo,cuerpo);
+  }
+}
+
+function iniciarAlertasSalida(){
+  pedirPermisoNotificaciones();
+  clearInterval(temporizadorAlertasSalida);
+  revisarAlertasSalida();
+  temporizadorAlertasSalida=setInterval(revisarAlertasSalida,15000);
+}
+
+/* Se activa después del primer toque, porque los navegadores bloquean voz y permisos sin interacción */
+document.addEventListener('click',function activarAlertasUnaVez(){
+  iniciarAlertasSalida();
+  document.removeEventListener('click',activarAlertasUnaVez);
+},{once:true});
+
+/* También revisa de inmediato por si el archivo se abrió después de las 5:20 */
+revisarAlertasSalida();
+
 </script>
 
 </body>
