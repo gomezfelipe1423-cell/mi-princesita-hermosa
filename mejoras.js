@@ -49,7 +49,125 @@ const actions={
 };
 function renderQuiz(){if(state.quiz>=quiz.length){set(`<div class="js-big">🏆</div><p>Acertaste ${state.score} de ${quiz.length}. El premio es recordar que esta historia la construimos juntos.</p><div class="js-quote">Mi recuerdo favorito todavía es el primer beso que tú me diste. ❤️</div>`);return}let q=quiz[state.quiz];set(`<p>Pregunta ${state.quiz+1} de ${quiz.length}</p><div class="js-quote">${q[0]}</div>${q[1].map((x,i)=>`<button class="js-btn" data-act="answer" data-idx="${i}">${x}</button>`).join('')}`)}
 function renderPuzzle(){let im='dia15.jpg';set(`<p>Toca dos piezas para intercambiarlas y completar nuestra foto.</p><div class="js-tiles">${state.puzzle.map((x,i)=>`<button class="js-tile" data-act="puzzle" data-pos="${i}" style="background-image:url('${im}');background-position:${(x%3)*50}% ${Math.floor(x/3)*50}%" aria-label="Pieza ${i+1}"></button>`).join('')}</div>${state.puzzle.every((x,i)=>x===i)?'<div class="js-quote">¡Lo lograste! Contigo, cada pieza encuentra su lugar. ❤️</div>':''}`)}
-function open(n){if(!unlocked(n)){shell(n,`<div class="js-big">🔒</div><p>Esta sorpresa se abre el ${n} de diciembre a las 12:00 a. m., hora del dispositivo.</p><p>Falta: ${countdown(date(n))}</p>`);return}mark(n);refresh();if(n===22){if(typeof window.abrirCumple==='function'){window.abrirCumple();return}shell(n,`<p>¡Feliz cumpleaños, mi princesita!</p>${cards(['cumple1.jpg','cumple2.jpg','cumple3.jpg'])}${vid('video22.mp4')}`);return}
+function open(n)if (!unlocked(n)) {
+
+    const hoy = new Date();
+
+    const fechaHoy =
+        hoy.getFullYear() + "-" +
+        (hoy.getMonth() + 1) + "-" +
+        hoy.getDate();
+
+    const clave = "intentos_gatita_" + fechaHoy + "_" + n;
+
+    let intentos = Number(localStorage.getItem(clave) || 0);
+
+    intentos++;
+
+    localStorage.setItem(clave, intentos);
+
+    const mensajes = [
+
+        {
+            titulo: "Shhh... todavía no, mi princesita 🎀",
+            texto: "¡Ay, mi niña hermosa! ¿Ya estás intentando descubrir tu sorpresita? 🥹💕 Tenme un poquito de paciencia. Esta puertica guarda algo preparado con muchísimo amor para ti."
+        },
+
+        {
+            titulo: "¡Te pillé, bonita! 🐱",
+            texto: "Miauuu... ¿Otra vez intentando abrir antes de tiempo? 😂 Felipe me encargó cuidar estas sorpresas y soy una gatita muy responsable. ¡Ni con esa carita bonita voy a entregarte la llave todavía!"
+        },
+
+        {
+            titulo: "¡Princesita curiosaaaa! 😂❤️",
+            texto: "Ay, mi terremotico... ¡qué curiosidad la tuya! Ya sé que quieres mirar, pero si te cuento todo ahora, ¿qué sorpresa te voy a dar después? 🎀"
+        },
+
+        {
+            titulo: "¡ALERTA GATUNA! 🚨🐱",
+            texto: "Se ha detectado otro intento de abrir una puerta secreta. La sospechosa es una princesita muy hermosa llamada Julieth Sofía. Castigo: reclamarle tres besitos a Felipe. 💋"
+        },
+
+        {
+            titulo: "¡Voy a llamar a Felipe! 📞😂",
+            texto: "Miauuu... esta niña no me hace caso. ¡Felipeeee! Tu princesita está intentando descubrir las sorpresas antes de tiempo. Necesito refuerzos, abrazos y posiblemente atún. 🐱"
+        },
+
+        {
+            titulo: "¡Me estás poniendo a prueba! 🎀",
+            texto: "Bonita, llevo días cuidando estas puerticas y tú quieres descubrirlas todas de una vez. 😂 Mejor ve por un abrazo de Felipe. ¡Ese regalo sí está disponible!"
+        },
+
+        {
+            titulo: "¡Multa por exceso de curiosidad! 💋",
+            texto: "La guardiana ha tomado una decisión oficial: por intentar abrir tantas veces esta puerta, debes reclamar cinco besitos y un abrazo largo. La multa no tiene fecha de vencimiento. ❤️"
+        },
+
+        {
+            titulo: "¡Ay, mi niña preciosa! 🥹❤️",
+            texto: "Si pudiera entregarte todos los regalos ahora mismo, lo haría. Pero cada uno tiene su momento. Mientras esperas, recuerda que Felipe te ama muchísimo, incluso cuando estás haciendo travesuras gatunas. 🎀"
+        },
+
+        {
+            titulo: "¡Esta puerta está bajo vigilancia! 🔐",
+            texto: "Soy una gatita pequeña, pero muy difícil de sobornar. Ni dulces, ni helados, ni ojitos bonitos. Bueno... quizás un poquito de atún. 😂🐱"
+        },
+
+        {
+            titulo: "¡TE AMOOOO, MI PRINCESITA! ❤️",
+            texto: "Está bien, está bien... No puedo abrirte esta puerta todavía, pero sí puedo darte un secreto: alguien preparó todo este calendario pensando en tu sonrisa. Y ese alguien te ama con todas esas O. 💕"
+        }
+
+    ];
+
+    // Mensajes diferentes según el día y los intentos.
+    const indice =
+        ((hoy.getDate() * 3) + intentos - 1) % mensajes.length;
+
+    const mensaje = mensajes[indice];
+
+    const fecha = date(n);
+
+    shell(n, `
+        <div style="font-size:75px;margin:15px">
+            🐱🎀
+        </div>
+
+        <h2>${mensaje.titulo}</h2>
+
+        <p style="
+            font-size:17px;
+            line-height:1.9;
+            max-width:600px;
+            margin:25px auto;
+        ">
+            ${mensaje.texto}
+        </p>
+
+        <div class="js-quote">
+            🔑 Tu sorpresita estará disponible
+            el ${n} de diciembre a medianoche.
+        </div>
+
+        <p>
+            ⏳ Falta:
+            <strong>${countdown(fecha)}</strong>
+        </p>
+
+        <p style="color:#f5d47f">
+            🐾 Intentos de esta puertica hoy:
+            ${intentos}
+        </p>
+
+        <p>
+            Mientras esperas, puedes jugar con
+            tu ruleta diaria y reclamar tus premios.
+            ❤️
+        </p>
+    `);
+
+    return;
+}mark(n);refresh();if(n===22){if(typeof window.abrirCumple==='function'){window.abrirCumple();return}shell(n,`<p>¡Feliz cumpleaños, mi princesita!</p>${cards(['cumple1.jpg','cumple2.jpg','cumple3.jpg'])}${vid('video22.mp4')}`);return}
  let body='';switch(n){
  case 5:body=`<p>Hoy no hay una carta más. Hay un pequeño museo de nuestros recuerdos. Toca cada foto, mírala con calma y elige mentalmente tu favorita.</p>${cards(assets[5])}<div class="js-quote">Los días normales también merecen ser recordados.</div>`;break;
  case 6:body=`<p>Una escena de nosotros, para verla todas las veces que quieras.</p>${vid('video6.mp4')}<p>Mi misión para ti: dime qué parte de este recuerdo te gusta más. ❤️</p>`;break;
