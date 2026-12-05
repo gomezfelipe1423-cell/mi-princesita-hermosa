@@ -4,7 +4,7 @@
 */
 (()=>{'use strict';
 const YEAR=2026,MONTH=11;
-const TEST=new URLSearchParams(location.search).get('prueba')==='1';
+const TEST = false;
 const KEY=TEST?'julieth_vistas_PRUEBA':'julieth_vistas_2026';
 const $=id=>document.getElementById(id);
 const media=(name,kind='img')=>kind==='video'?`<video controls playsinline preload="metadata" src="${name}"></video>`:`<img loading="lazy" src="${name}" alt="Nuestro recuerdo" onerror="this.closest('.js-media').style.display='none'">`;
@@ -15,7 +15,9 @@ const lines=['Me encanta compartir mis días contigo.','Tu sonrisa es uno de mis
 const quiz=[['¿Quién tomó la iniciativa del primer beso?',['Felipe','Julieth','Los dos'],1,'¡Sí! Julieth dio ese primer paso inolvidable.'],['¿Dónde ocurrió?',['En el cumpleaños del tío de Felipe','En el trabajo','En un parque'],0,'Ese cumpleaños se volvió un recuerdo para siempre.'],['¿Qué partido había ese día?',['Colombia y Portugal','Colombia y Brasil','España y Portugal'],0,'¡Exactamente!'],['¿Qué día comenzaron oficialmente?',['18 de julio de 2026','18 de junio de 2026','22 de julio de 2026'],0,'¡Nuestro 18!'],['¿Cuál es uno de los apodos de Julieth?',['Mi terremotico','Mi estrellita polar','Mi pingüino'],0,'¡Mi terremotico!']];
 let state={n:0,quiz:0,score:0,spin:0,puzzle:[],puzzleSelected:null};
 function date(n){return new Date(YEAR,MONTH,n,0,0,0,0)}
-function unlocked(n){return TEST || new Date()>=date(n)}
+function unlocked(n){
+    return new Date() >= date(n);
+}
 function seen(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
 function mark(n){let s=seen();if(!s.includes(n)){s.push(n);localStorage.setItem(KEY,JSON.stringify(s))}}
 function style(){let el=document.createElement('style');el.textContent=`
