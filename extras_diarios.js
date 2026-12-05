@@ -4,7 +4,7 @@
 */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const TEST=new URLSearchParams(location.search).get('prueba')==='1';
+const TEST = false;
 const now=()=>new Date();
 const dayKey=()=>{let d=now();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const inSeason=()=>{if(TEST)return true;let d=now();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()>=5&&d.getDate()<=24};
