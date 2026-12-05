@@ -241,18 +241,168 @@ Gracias por este diciembre, por los recuerdos y por nosotros. Feliz Navidad, mi 
 
 Con todo mi amor, Felipe.`,pregunta:'¿Qué recuerdo de este diciembre te gustaría guardar para siempre?'}
 };
-function installStyle(){if(document.getElementById('cartasJuliethStyle'))return;let s=document.createElement('style');s.id='cartasJuliethStyle';s.textContent=`.cj-letter{max-width:720px;margin:20px auto 30px;padding:clamp(19px,4vw,35px);border:1px solid #efd19a;border-radius:24px;background:linear-gradient(150deg,#fffaf3,#ffe8ef);color:#512039;box-shadow:0 15px 40px #0004;text-align:left}.cj-letter h3{color:#7b2949;font:normal clamp(26px,5vw,37px) Georgia;text-align:center;margin:4px 0 20px}.cj-letter p{color:#512039!important;font:16px/1.95 Georgia,serif!important;white-space:pre-line;margin:0}.cj-question{padding:16px;margin-top:22px;border-radius:16px;background:#f8dce7;color:#712746;font:italic 16px/1.7 Georgia}.cj-toggle{display:block;margin:0 auto 12px;border:1px solid #e9c88a;border-radius:999px;background:#f7dba0;color:#572039;padding:12px 20px;cursor:pointer;font:bold 14px Arial}.cj-letter.is-collapsed .cj-body{display:none}`;document.head.appendChild(s)}
-function addToModal(){let modal=document.getElementById('jsExperience');if(!modal)return;let label=modal.querySelector('[aria-label]')?.getAttribute('aria-label')||'';let match=label.match(/Regalo\s+(\d+)/i);let n=match?Number(match[1]):null;let c=cartas[n];if(!c)return;let body=modal.querySelector('#jsBody');// BLOQUEO DE CARTAS HASTA MEDIANOCHE
-const ahora = new Date();
-const fechaApertura = new Date(2026, 11, n, 0, 0, 0);
+function installStyle() {
+    if (document.getElementById('cartasJuliethStyle')) return;
 
-const modoPrueba = new URLSearchParams(
-    window.location.search
-).get("prueba") === "1";
+    const s = document.createElement('style');
+    s.id = 'cartasJuliethStyle';
 
-if (ahora < fechaApertura && !modoPrueba) {
-    return;
-}if(!body||body.querySelector('.cj-letter'))return;let box=document.createElement('section');box.className='cj-letter';box.innerHTML='<h3></h3><button class="cj-toggle" type="button">💌 Ocultar carta y ver la sorpresa</button><div class="cj-body"><p></p><div class="cj-question"></div></div>';box.querySelector('h3').textContent=c.titulo;box.querySelector('p').textContent=c.texto;box.querySelector('.cj-question').textContent='🎀 Una preguntica para ti: '+c.pregunta;box.querySelector('button').onclick=()=>{box.classList.toggle('is-collapsed');box.querySelector('button').textContent=box.classList.contains('is-collapsed')?'💌 Leer la carta':'💌 Ocultar carta y ver la sorpresa'};body.prepend(box);modal.querySelector('.js-box')?.scrollTo(0,0)}
-function init(){installStyle();let observer=new MutationObserver(()=>addToModal());observer.observe(document.body,{childList:true,subtree:true});addToModal()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+    s.textContent = `
+        .cj-letter {
+            max-width: 720px;
+            margin: 20px auto 30px;
+            padding: clamp(19px, 4vw, 35px);
+            border: 1px solid #efd19a;
+            border-radius: 24px;
+            background: linear-gradient(150deg, #fffaf3, #ffe8ef);
+            color: #512039;
+            text-align: left;
+        }
+
+        .cj-letter h3 {
+            color: #7b2949;
+            font: normal 32px Georgia;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .cj-letter p {
+            color: #512039 !important;
+            font: 16px/1.95 Georgia, serif !important;
+            white-space: pre-line;
+        }
+
+        .cj-question {
+            padding: 16px;
+            margin-top: 22px;
+            border-radius: 16px;
+            background: #f8dce7;
+            color: #712746;
+            font: italic 16px/1.7 Georgia;
+        }
+
+        .cj-toggle {
+            display: block;
+            margin: 0 auto 12px;
+            border: 1px solid #e9c88a;
+            border-radius: 999px;
+            background: #f7dba0;
+            color: #572039;
+            padding: 12px 20px;
+            cursor: pointer;
+        }
+
+        .cj-letter.is-collapsed .cj-body {
+            display: none;
+        }
+    `;
+
+    document.head.appendChild(s);
+}
+
+
+// CONTROL DEFINITIVO DE LAS CARTAS
+function addToModal() {
+
+    const modal = document.getElementById('jsExperience');
+
+    if (!modal) return;
+
+    const label = modal.querySelector('[aria-label]')
+        ?.getAttribute('aria-label') || '';
+
+    const match = label.match(/Regalo\s+(\d+)/i);
+
+    if (!match) return;
+
+    const n = Number(match[1]);
+    const body = modal.querySelector('#jsBody');
+
+    if (!body) return;
+
+    const fechaApertura = new Date(2026, 11, n, 0, 0, 0);
+    const ahora = new Date();
+
+    // COMPROBAR SI LA PUERTA ESTA BLOQUEADA
+    const bloqueada = ahora < fechaApertura;
+
+    if (bloqueada) {
+
+        // Eliminar cualquier carta visible
+        body.querySelectorAll('.cj-letter').forEach(carta => {
+            carta.remove();
+        });
+
+        // No mostrar contenido de cartas futuras
+        return;
+    }
+
+    // SOLO CONTINUAR SI LA FECHA YA LLEGO
+    const c = cartas[n];
+
+    if (!c) return;
+
+    // Evitar duplicados
+    if (body.querySelector('.cj-letter')) return;
+
+    const box = document.createElement('section');
+    box.className = 'cj-letter';
+
+    box.innerHTML = `
+        <h3></h3>
+
+        <button class="cj-toggle" type="button">
+            💌 Ocultar carta y ver la sorpresa
+        </button>
+
+        <div class="cj-body">
+            <p></p>
+            <div class="cj-question"></div>
+        </div>
+    `;
+
+    box.querySelector('h3').textContent = c.titulo;
+    box.querySelector('p').textContent = c.texto;
+
+    box.querySelector('.cj-question').textContent =
+        '🎀 Una preguntica para ti: ' + c.pregunta;
+
+    const boton = box.querySelector('.cj-toggle');
+
+    boton.onclick = () => {
+
+        box.classList.toggle('is-collapsed');
+
+        boton.textContent = box.classList.contains('is-collapsed')
+            ? '💌 Leer la carta'
+            : '💌 Ocultar carta y ver la sorpresa';
+    };
+
+    body.prepend(box);
+}
+
+
+// INICIAR LAS CARTAS
+function init() {
+
+    installStyle();
+
+    const observer = new MutationObserver(() => {
+        addToModal();
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+    addToModal();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+
 })();
