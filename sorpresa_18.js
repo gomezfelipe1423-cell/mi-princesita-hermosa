@@ -13,6 +13,44 @@ const scenes=[
 `<div class="d18-choice">❤️ CAPÍTULO 4 · Cinco meses de nosotros</div><div class="d18-letter">${letter}</div>`,
 `<div class="d18-choice">✨ CAPÍTULO 5 · Lo que todavía nos espera<p>Escribe un deseo para nuestra historia. Se guardará solo en este navegador.</p><textarea id="d18Wish" placeholder="Un lugar, un plan, un sueño o un recuerdo que quieras vivir conmigo..."></textarea><br><button id="d18Save">Guardar mi deseo ❤️</button><p id="d18Saved"></p><p>🎬 Tu película de 8:55 llegará por WhatsApp. Esta página es nuestra cápsula de recuerdos.</p></div>`
 ];el.innerHTML=scenes[i]+`<div><button id="d18Back" ${i===0?'disabled':''}>← Anterior</button><button id="d18Next">${i===4?'Volver al comienzo':'Descubrir siguiente →'}</button></div>`;document.getElementById('d18Back').onclick=()=>step(Math.max(0,i-1));document.getElementById('d18Next').onclick=()=>step(i===4?0:i+1);if(i===4){const w=document.getElementById('d18Wish');try{w.value=localStorage.getItem('julieth_deseo_18')||''}catch{}document.getElementById('d18Save').onclick=()=>{try{localStorage.setItem('julieth_deseo_18',w.value.slice(0,1000));document.getElementById('d18Saved').textContent='Tu deseo quedó guardado en este dispositivo. 💕'}catch{document.getElementById('d18Saved').textContent='No se pudo guardar, pero puedes compartirlo con Felipe. ❤️'}}}}
-function init(){const dias=document.querySelectorAll('#dias button.dia');const b=dias[17];if(!b)return;b.addEventListener('click',ev=>{ev.preventDefault();ev.stopImmediatePropagation();if(!unlock()){return}document.getElementById('jsExperience')?.remove();show()},true)}
+function init() {
+
+    document.addEventListener('click', function(evento) {
+
+        const boton = evento.target.closest('#dias button.dia');
+
+        if (!boton) return;
+
+        const puertas = Array.from(
+            document.querySelectorAll('#dias button.dia')
+        );
+
+        const numero = puertas.indexOf(boton) + 1;
+
+        // Solo intervenir en la puerta 18.
+        if (numero !== 18) return;
+
+        // Respetar la apertura a medianoche.
+        if (!unlock()) return;
+
+        // Evitar que otros archivos abran la versión anterior.
+        evento.preventDefault();
+        evento.stopImmediatePropagation();
+
+        // Cerrar ventanas anteriores.
+        document.getElementById('jsExperience')?.remove();
+
+        const modalAnterior = document.getElementById('modal');
+
+        if (modalAnterior) {
+            modalAnterior.classList.remove('visible');
+        }
+
+        // Abrir nuestra nueva sorpresa.
+        show();
+
+    }, true);
+
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
